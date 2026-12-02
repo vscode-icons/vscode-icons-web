@@ -90,9 +90,23 @@ void describe('browser manifests', (): void => {
         chromeManifest,
         'web_accessible_resources',
       ) as Array<Record<string, unknown>>;
+      const chromeIcons = getManifestProperty(
+        chromeManifest,
+        'icons',
+      ) as Record<string, string>;
       const [chromeResource] = chromeResources;
 
       assert.ok(chromeResource);
+      assert.ok(Object.keys(chromeIcons).length > 0);
+      for (const [size, path] of Object.entries(chromeIcons)) {
+        const image = await readFile(path);
+        assert.deepEqual(
+          image.subarray(0, 8),
+          Buffer.from('89504e470d0a1a0a', 'hex'),
+        );
+        assert.equal(image.readUInt32BE(16), Number(size));
+        assert.equal(image.readUInt32BE(20), Number(size));
+      }
       assert.equal(
         getManifestProperty(chromeResource, 'use_dynamic_url'),
         true,
