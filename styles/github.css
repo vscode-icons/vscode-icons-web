@@ -7,7 +7,7 @@ html[data-vscode-icons-github]
 html[data-vscode-icons-github]
   tr.react-directory-row
   .react-directory-filename-column:not(:has(img[data-vscode-icons]))
-  > svg {
+  svg {
   visibility: hidden !important;
 }
 

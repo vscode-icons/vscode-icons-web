@@ -209,7 +209,7 @@ void describe('GitHub', (): void => {
       querySelector: (selector: string): unknown =>
         selector === 'svg'
           ? icon
-          : selector === 'a'
+          : selector === '.react-directory-filename-cell a'
             ? { textContent: 'src' }
             : null,
       getAttribute: (): null => null,

@@ -3,12 +3,12 @@ import { readFile } from 'node:fs/promises';
 import { describe, it } from 'node:test';
 
 void describe('GitHub stylesheet', (): void => {
-  void it('shows a loader in repository cells until icons are replaced', async (): Promise<void> => {
+  void it('hides nested repository icons while showing the initial loader', async (): Promise<void> => {
     const stylesheet = await readFile('styles/github.css', 'utf8');
 
     assert.match(
       stylesheet,
-      /\.react-directory-filename-column:not\(:has\(img\[data-vscode-icons\]\)\)\s*> svg\s*\{[^}]*visibility:\s*hidden/,
+      /\.react-directory-filename-column:not\(:has\(img\[data-vscode-icons\]\)\)\s+svg\s*\{[^}]*visibility:\s*hidden/,
     );
     assert.match(
       stylesheet,

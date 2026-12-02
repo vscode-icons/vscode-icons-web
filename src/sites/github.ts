@@ -34,7 +34,7 @@ export class GitHub extends Site {
       ...this.fromRows(
         'tr.react-directory-row .react-directory-filename-column',
         'svg',
-        'a',
+        '.react-directory-filename-cell a',
         (_row: Element, icon: Element): boolean =>
           icon.classList.contains('icon-directory'),
       ).filter((entry): boolean => entry.icon.getClientRects().length > 0),
