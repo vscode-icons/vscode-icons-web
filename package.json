@@ -1,7 +1,7 @@
 {
   "name": "vscode-icons-web",
   "description": "Replaces file and folder icons with VSCode Icons on code hosting sites",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "MIT",
   "private": true,
   "author": {
