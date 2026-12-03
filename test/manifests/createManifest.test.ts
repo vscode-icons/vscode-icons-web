@@ -29,6 +29,10 @@ void describe('browser manifests', (): void => {
       const firefoxManifest = JSON.parse(
         await readFile(join(outputDirectory, 'manifest.json'), 'utf8'),
       ) as Record<string, unknown>;
+      assert.equal(
+        getManifestProperty(firefoxManifest, '$schema'),
+        'https://json.schemastore.org/webextension',
+      );
       const contentScripts = getManifestProperty(
         firefoxManifest,
         'content_scripts',
@@ -86,6 +90,10 @@ void describe('browser manifests', (): void => {
       const chromeManifest = JSON.parse(
         await readFile(join(outputDirectory, 'manifest.json'), 'utf8'),
       ) as Record<string, unknown>;
+      assert.equal(
+        getManifestProperty(chromeManifest, '$schema'),
+        'https://json.schemastore.org/chrome-manifest',
+      );
       const chromeResources = getManifestProperty(
         chromeManifest,
         'web_accessible_resources',

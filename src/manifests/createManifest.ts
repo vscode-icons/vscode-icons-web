@@ -48,6 +48,10 @@ export async function createManifest(
   );
   const manifest = {
     ...manifestTemplate,
+    $schema:
+      browser === browserVendor.FIREFOX
+        ? constants.FIREFOX_SCHEMA
+        : constants.CHROME_SCHEMA,
     description: packageInfo.description,
     version: packageInfo.version,
     icons,

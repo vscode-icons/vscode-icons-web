@@ -28,6 +28,8 @@ export const ROOT_FOLDER_NAME = 'root';
 export const BROWSER_CACHE_DIRECTORY = '.cache';
 export const GITLAB_BIDI_MARKS_PATTERN =
   /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+export const FIREFOX_SCHEMA = 'https://json.schemastore.org/webextension';
+export const CHROME_SCHEMA = 'https://json.schemastore.org/chrome-manifest';
 
 export const RELATIVE_ICON_PATH_PATTERN = /^\.\//;
 export const ICON_EXTENSION_PATTERN = /\.[^.]+$/;

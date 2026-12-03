@@ -1,4 +1,5 @@
 export const manifestTemplate = {
+  $schema: '__SCHEMA__',
   manifest_version: 3,
   name: 'VSCode Icons Web',
   description: '__DESCRIPTION__',
