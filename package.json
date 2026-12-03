@@ -50,7 +50,8 @@
     "lint:md": "remark . --quiet --output",
     "prepare": "husky",
     "reinstall": "rimraf ./package-lock.json ./node_modules && npm i",
-    "test": "c8 --reporter=none node --test --test-timeout=15000 --experimental-default-config-file --disable-warning=ExperimentalWarning && c8 report",
+    "test": "c8 --reporter=none node --test --test-timeout=15000 --experimental-default-config-file --disable-warning=ExperimentalWarning \"test/**/*.test.ts\" && c8 report",
+    "test:e2e": "node --test --test-timeout=60000 test/e2e/extension.e2e.ts",
     "prepackage": "npm run cleanup",
     "package": "npm run dist -- --package"
   },

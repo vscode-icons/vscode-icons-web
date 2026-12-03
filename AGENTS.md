@@ -41,6 +41,11 @@ esbuild.ts                      # Build and packaging entry point
   Chromium).
 - `npm test` runs the Node.js test suite and enforces 100% per-file coverage for
   lines, functions, branches, and statements in `src/**/*.ts`.
+- `npm run test:e2e` builds the extension in a temporary directory and runs
+  browser tests against local fixtures for all supported sites, including
+  dynamic icon updates and back/forward cache restoration. It uses cached Chrome
+  by default. Set `BROWSER=EDGE` for cached Chromium or `BROWSER=FIREFOX` for
+  cached Firefox.
 - `npm run build:dev` runs the TypeScript build.
 - `npm run dist` builds for one browser. Set `BROWSER=CHROME`,
   `BROWSER=FIREFOX`, or `BROWSER=EDGE` to select a browser.
@@ -87,6 +92,8 @@ esbuild.ts                      # Build and packaging entry point
 
 - Run the relevant tests, then `npm test` for broader coverage when behavior
   changes.
+- Run `npm run test:e2e` for extension behavior changes, using the relevant
+  cached browsers.
 - For changed files, run:
   - `npx prettier --check <files>`
   - `npx eslint <files>`

@@ -123,20 +123,20 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Setting up Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
 
       - name: Cloning repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
           fetch-depth: 5
 
-      - name: Download synced data
-        if: inputs.synced_data_artifact != ''
-        uses: actions/download-artifact@v4
-        with:
-          name: ${{ inputs.synced_data_artifact }}
+      # - name: Download synced data
+      #   if: inputs.synced_data_artifact != ''
+      #   uses: actions/download-artifact@v8
+      #   with:
+      #     name: ${{ inputs.synced_data_artifact }}
 
       - name: Installing Dependencies
         run: npm ci
@@ -157,3 +157,50 @@ jobs:
       #     files: coverage/lcov.info
       #     token: ${{ secrets.CODECOV_TOKEN }}
       #     fail_ci_if_error: false
+
+  e2e:
+    needs: lint
+    name: Chrome E2E | ubuntu-latest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cloning repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 5
+
+      - name: Setting up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      # - name: Download synced data
+      #   if: inputs.synced_data_artifact != ''
+      #   uses: actions/download-artifact@v8
+      #   with:
+      #     name: ${{ inputs.synced_data_artifact }}
+
+      - name: Installing Dependencies
+        run: npm ci
+
+      - name: Install Chrome for Testing
+        run: >-
+          node --input-type=module -e "import { Browser } from '@puppeteer/browsers';
+          import { installBrowserForTesting } from './src/utils.ts';
+          await installBrowserForTesting(Browser.CHROME);"
+
+      - name: Allow Chrome sandbox user namespaces
+        run: |
+          # Ubuntu restricts user namespaces for Chrome outside system paths.
+          chrome_path=$(readlink -f .cache/chrome/browser)
+          sudo -A tee /etc/apparmor.d/vscode-icons-chrome > /dev/null <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile vscode-icons-chrome "$chrome_path" flags=(unconfined) {
+            userns,
+          }
+          EOF
+          sudo -A apparmor_parser -r /etc/apparmor.d/vscode-icons-chrome
+
+      - name: Test extension
+        run: npm run test:e2e
