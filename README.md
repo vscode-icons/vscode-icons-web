@@ -34,6 +34,10 @@ icons.
 - Bitbucket
 - SourceForge
 
+## Privacy
+
+See the [privacy policy](PRIVACY.md) for how the extension handles data.
+
 ## License
 
 The source code is licensed under the [MIT](LICENSE) license.
