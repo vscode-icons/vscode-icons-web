@@ -22,17 +22,25 @@ icons.
 
 ## Supported browsers
 
-- Google Chrome
-- Microsoft Edge
-- Mozilla Firefox
+- <img src="https://raw.githubusercontent.com/alrra/browser-logos/main/src/chrome/chrome.svg" alt="" width="16" height="16">
+  Google Chrome and Chromium based browsers
+- <img src="https://raw.githubusercontent.com/alrra/browser-logos/main/src/edge/edge.svg" alt="" width="16" height="16">
+  Microsoft Edge
+- <img src="https://raw.githubusercontent.com/alrra/browser-logos/main/src/firefox/firefox.svg" alt="" width="16" height="16">
+  Mozilla Firefox
 
 ## Supported sites
 
-- GitHub repositories and GitHub Gists
-- GitLab
-- Codeberg
-- Bitbucket
-- SourceForge
+- <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.githubassets.com/favicons/favicon-dark.svg"><img src="https://github.githubassets.com/favicons/favicon.svg" alt="" width="16" height="16"></picture>
+  GitHub repositories and GitHub Gists
+- <img src="https://gitlab.com/gitlab-org/gitlab-svgs/-/raw/main/illustrations/gitlab_logo.svg" alt="" width="16" height="16">
+  GitLab
+- <img src="https://codeberg.org/assets/img/favicon.svg" alt="" width="16" height="16">
+  Codeberg
+- <img src="https://raw.githubusercontent.com/atlassian/atlascode/main/images/bitbucket-icon.svg" alt="" width="16" height="16">
+  Bitbucket
+- <img src="https://sourceforge.net/images/sandiego/svg/originals/sf-icon-orange-no_sf.svg" alt="" width="16" height="16">
+  SourceForge
 
 ## Privacy
 
