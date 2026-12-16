@@ -2,7 +2,7 @@ name: Sync Icons from vscode-icons
 
 on:
   repository_dispatch:
-    types: [icons-updated]
+    types: [icons-api-updated]
   workflow_dispatch:
 
 concurrency:
