@@ -48,9 +48,3 @@ jobs:
           version=$(npm version minor --ignore-scripts)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           git push --atomic origin "HEAD:$GITHUB_REF" "refs/tags/$version"
-
-      - name: Trigger GitHub release
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_WORKFLOW_PAT }}
-          VERSION: ${{ steps.release.outputs.version }}
-        run: gh workflow run release.yml --ref "$VERSION"
