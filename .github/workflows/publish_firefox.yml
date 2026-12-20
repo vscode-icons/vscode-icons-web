@@ -4,8 +4,45 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: read
+
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
     steps:
-      - run: ':'
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Package Firefox extension
+        id: package
+        run: |
+          BROWSER=FIREFOX npm run package
+          shopt -s nullglob
+          packages=(dist/*-firefox-*.zip)
+          if [[ ${#packages[@]} -ne 1 ]]; then
+            echo "Expected exactly one Firefox package, found ${#packages[@]}." >&2
+            exit 1
+          fi
+          printf 'target=%s\n' "${packages[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare submission
+        run: sh .github/scripts/prepare-firefox-submission.sh
+
+      - name: Submit to Mozilla Add-ons
+        uses: kewisch/action-web-ext@v2.0
+        with:
+          cmd: sign
+          source: ${{ steps.package.outputs.target }}
+          sourceCode: ${{ runner.temp }}/source.zip
+          metaDataFile: ${{ github.workspace }}/.github/amo-metadata.json
+          channel: listed
+          approvalTimeout: 0
+          apiKey: ${{ secrets.AMO_API_KEY }}
+          apiSecret: ${{ secrets.AMO_API_SECRET }}
