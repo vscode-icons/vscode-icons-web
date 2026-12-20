@@ -4,8 +4,41 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: read
+
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - run: ':'
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Package Chrome extension
+        id: package
+        run: |
+          BROWSER=CHROME npm run package
+          shopt -s nullglob
+          packages=(dist/*-chrome-*.zip)
+          if [[ ${#packages[@]} -ne 1 ]]; then
+            echo "Expected exactly one Chrome package, found ${#packages[@]}." >&2
+            exit 1
+          fi
+          printf 'target=%s\n' "${packages[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Chrome Web Store
+        uses: wdzeng/chrome-extension@v2
+        with:
+          zip-path: ${{ steps.package.outputs.target }}
+          publisher-id: ${{ vars.CHROME_WEB_STORE_PUBLISHER_ID }}
+          extension-id: ${{ vars.CHROME_WEB_STORE_EXTENSION_ID }}
+          client-id: ${{ secrets.CHROME_WEB_STORE_CLIENT_ID }}
+          client-secret: ${{ secrets.CHROME_WEB_STORE_CLIENT_SECRET }}
+          refresh-token: ${{ secrets.CHROME_WEB_STORE_REFRESH_TOKEN }}
