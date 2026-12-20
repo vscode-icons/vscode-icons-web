@@ -404,8 +404,16 @@ void describe('bundle utilities', (): void => {
     const outputDirectory = await mkdtemp(
       join(tmpdir(), 'extension-package-test-'),
     );
+    const firefoxOutputDirectory = await mkdtemp(
+      join(tmpdir(), 'firefox-package-test-'),
+    );
     const iconDirectory = join(outputDirectory, constants.ICON_DIRECTORY);
     const bundlePath = join(outputDirectory, 'bundle.js');
+    const firefoxIconDirectory = join(
+      firefoxOutputDirectory,
+      constants.ICON_DIRECTORY,
+    );
+    const firefoxBundlePath = join(firefoxOutputDirectory, 'bundle.js');
 
     try {
       await mkdir(iconDirectory);
@@ -421,12 +429,26 @@ void describe('bundle utilities', (): void => {
       }
       assert.ok(!(await readdir(outputDirectory)).includes('bundle.js'));
       assert.ok(!(await readdir(outputDirectory)).includes('icons'));
+
+      await mkdir(firefoxIconDirectory);
+      await writeFile(join(firefoxIconDirectory, 'test.svg'), 'icon');
+      await writeFile(firefoxBundlePath, 'bundle');
+      await packageExtensions(
+        { [firefoxBundlePath]: {} },
+        firefoxOutputDirectory,
+        browserVendor.FIREFOX,
+      );
+      assert.deepEqual(await readdir(firefoxOutputDirectory), [
+        `${name}-firefox-${version}.zip`,
+      ]);
+
       await assert.rejects(
         packageExtensions(undefined, outputDirectory),
         /No bundle outputs provided/,
       );
     } finally {
       await rm(outputDirectory, { force: true, recursive: true });
+      await rm(firefoxOutputDirectory, { force: true, recursive: true });
     }
   });
 });
