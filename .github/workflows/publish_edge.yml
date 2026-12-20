@@ -4,8 +4,39 @@ on:
   push:
     tags: ['v*']
 
+permissions:
+  contents: read
+
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
-      - run: ':'
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Package Edge extension
+        id: package
+        run: |
+          BROWSER=EDGE npm run package
+          shopt -s nullglob
+          packages=(dist/*-edge-*.zip)
+          if [[ ${#packages[@]} -ne 1 ]]; then
+            echo "Expected exactly one Edge package, found ${#packages[@]}." >&2
+            exit 1
+          fi
+          printf 'target=%s\n' "${packages[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Publish to Microsoft Edge Add-ons
+        uses: wdzeng/edge-addon@v2
+        with:
+          zip-path: ${{ steps.package.outputs.target }}
+          product-id: ${{ vars.EDGE_ADDONS_PRODUCT_ID }}
+          client-id: ${{ secrets.EDGE_ADDONS_CLIENT_ID }}
+          api-key: ${{ secrets.EDGE_ADDONS_API_KEY }}
