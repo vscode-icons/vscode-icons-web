@@ -10,6 +10,7 @@ import {
   preBundle,
 } from './src/utils.ts';
 
+const browser = process.env.BROWSER;
 const packageBuild = process.argv.includes('--package');
 const debugBuild = process.argv.includes('--debug');
 const outDir = debugBuild ? 'extension' : 'dist';
@@ -38,9 +39,9 @@ try {
   }
 
   if (packageBuild) {
-    await createExtensionPackages(bundle.metafile?.outputs, outDir);
+    await createExtensionPackages(bundle.metafile?.outputs, outDir, browser);
   } else {
-    await postBundle(bundle.metafile?.outputs, outDir, process.env.BROWSER);
+    await postBundle(bundle.metafile?.outputs, outDir, browser);
   }
 } catch (error) {
   console.error(

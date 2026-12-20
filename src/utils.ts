@@ -235,6 +235,7 @@ export async function getPackageInfo(): Promise<PackageInfo> {
 export async function packageExtensions(
   bundleOutputs: Record<string, unknown> | undefined,
   outputDirectory: string,
+  targetBrowser?: string,
 ): Promise<void> {
   if (!bundleOutputs) {
     throw new Error('No bundle outputs provided.');
@@ -270,7 +271,11 @@ export async function packageExtensions(
     });
 
     // Create archives for each browser-specific bundle
-    for (const browser of Object.values(browserVendor)) {
+    const browsers = targetBrowser
+      ? [targetBrowser]
+      : Object.values(browserVendor);
+
+    for (const browser of browsers) {
       const archiveName = `${packageInfo.name}-${browser.toLowerCase()}-${packageInfo.version}.zip`;
       archiveNames.add(archiveName);
 
