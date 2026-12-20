@@ -15,6 +15,34 @@ function getManifestProperty(
 }
 
 void describe('browser manifests', (): void => {
+  void it('adds Firefox settings without affecting other browsers', async (): Promise<void> => {
+    const outputDirectory = await mkdtemp(
+      join(tmpdir(), 'vscode-icons-firefox-settings-'),
+    );
+    try {
+      await createManifest([], outputDirectory, browserVendor.FIREFOX);
+      let manifest = JSON.parse(
+        await readFile(join(outputDirectory, 'manifest.json'), 'utf8'),
+      ) as Record<string, unknown>;
+      assert.deepEqual(manifest.browser_specific_settings, {
+        gecko: {
+          id: '{b377c508-b2a8-87ce-a3e3-8653501c67be}',
+          data_collection_permissions: { required: ['none'] },
+        },
+      });
+
+      for (const browser of [browserVendor.CHROME, browserVendor.EDGE]) {
+        await createManifest([], outputDirectory, browser);
+        manifest = JSON.parse(
+          await readFile(join(outputDirectory, 'manifest.json'), 'utf8'),
+        ) as Record<string, unknown>;
+        assert.equal('browser_specific_settings' in manifest, false);
+      }
+    } finally {
+      await rm(outputDirectory, { force: true, recursive: true });
+    }
+  });
+
   void it('uses browser-specific dynamic resource URLs', async (): Promise<void> => {
     const outputDirectory = await mkdtemp(
       join(tmpdir(), 'vscode-icons-firefox-'),
