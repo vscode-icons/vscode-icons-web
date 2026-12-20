@@ -4,7 +4,6 @@
     "allowUnusedLabels": false,
     "allowUnreachableCode": false,
     "erasableSyntaxOnly": true,
-    "esModuleInterop": true,
     "exactOptionalPropertyTypes": true,
     "forceConsistentCasingInFileNames": true,
     "importHelpers": true,
