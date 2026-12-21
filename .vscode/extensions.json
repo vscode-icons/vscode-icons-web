@@ -6,6 +6,7 @@
     "editorconfig.editorconfig",
     "esbenp.prettier-vscode",
     "firefox-devtools.vscode-firefox-debug",
+    "nifty.nifty-actions",
     "unifiedjs.vscode-remark"
   ]
 }

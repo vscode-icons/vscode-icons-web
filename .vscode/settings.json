@@ -41,6 +41,7 @@
   "files.exclude": {
     "lib": true
   },
+  "nifty.actions.actionlint.path": "node_modules/.bin/github-actionlint",
   "npm.exclude": ["**/out"],
   "search.exclude": { "out": true, "images": true, "icons": true },
   "js/ts.tsdk.path": "./node_modules/typescript/lib"
