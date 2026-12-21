@@ -14,14 +14,9 @@ permissions:
 
 jobs:
   sync:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - name: Check prerequisites
-        run: |
-          if [[ "$GITHUB_REF_TYPE" != branch ]]; then
-            echo "Sync must run on a branch." >&2
-            exit 1
-          fi
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref }}
@@ -43,7 +38,6 @@ jobs:
           fi
 
       - name: Push new release
-        id: release
         run: |
           version=$(npm version minor --ignore-scripts)
           echo "version=$version" >> "$GITHUB_OUTPUT"
