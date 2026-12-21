@@ -1,4 +1,4 @@
-name: Sync Icons from vscode-icons-api
+name: Sync Icons from VS Code Icons API
 
 on:
   repository_dispatch:
@@ -15,6 +15,7 @@ permissions:
 jobs:
   sync:
     if: github.ref == 'refs/heads/main'
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     outputs:
       version: ${{ steps.release.outputs.version }}
@@ -39,7 +40,7 @@ jobs:
             git commit -m "chore(deps): update vscode-icons-api"
           fi
 
-      - name: Push new release
+      - name: Push New Release
         id: release
         run: |
           version=$(npm version minor --ignore-scripts)

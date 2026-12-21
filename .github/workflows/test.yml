@@ -17,6 +17,9 @@ concurrency:
 
 jobs:
   lint:
+    permissions:
+      contents: read
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,7 +31,7 @@ jobs:
           cache: npm
       - run: npm ci
 
-      - name: Find changed files
+      - name: Find Changed Files
         id: changed
         env:
           BASE_SHA: >-
@@ -81,16 +84,16 @@ jobs:
       - name: ESLint
         run: xargs -0 -r npx eslint --quiet -- < "$RUNNER_TEMP/eslint-files"
 
-      - name: remark
+      - name: Remark
         run: |
           xargs -0 -r npx remark --quiet --frail -- \
             < "$RUNNER_TEMP/markdown-files"
 
-      - name: actionlint
-        run: npm run lint:workflows
-
   test:
     needs: lint
+    permissions:
+      contents: read
+    timeout-minutes: 15
     name: Node.js ${{ matrix.node }} | ${{ matrix.os }} | ${{ matrix.arch }}
     strategy:
       max-parallel: 3
@@ -123,12 +126,12 @@ jobs:
             coverage: true
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Setting up Node.js ${{ matrix.node }}
+      - name: Setting Up Node.js ${{ matrix.node }}
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
 
-      - name: Cloning repository
+      - name: Cloning Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
@@ -142,15 +145,18 @@ jobs:
 
   e2e:
     needs: lint
-    name: Chrome E2E | ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    name: Chrome E2E | Ubuntu-Latest
     runs-on: ubuntu-latest
     steps:
-      - name: Cloning repository
+      - name: Cloning Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
 
-      - name: Setting up Node.js
+      - name: Setting Up Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
@@ -165,7 +171,7 @@ jobs:
           import { installBrowserForTesting } from './src/utils.ts';
           await installBrowserForTesting(Browser.CHROME);"
 
-      - name: Allow Chrome sandbox user namespaces
+      - name: Allow Chrome Sandbox User Namespaces
         run: |
           # Ubuntu restricts user namespaces for Chrome outside system paths.
           chrome_path=$(readlink -f .cache/chrome/browser)
@@ -178,5 +184,5 @@ jobs:
           EOF
           sudo -A apparmor_parser -r /etc/apparmor.d/vscode-icons-chrome
 
-      - name: Test extension
+      - name: Test Extension
         run: npm run test:e2e

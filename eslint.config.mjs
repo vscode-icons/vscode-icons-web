@@ -2,6 +2,7 @@ import { join } from 'node:path';
 
 import js from '@eslint/js';
 import { defineConfig, includeIgnoreFile } from 'eslint/config';
+import githubActions from 'eslint-plugin-github-actions-2';
 import { importX } from 'eslint-plugin-import-x';
 import tseslint from 'typescript-eslint';
 
@@ -110,11 +111,7 @@ export default defineConfig(
     languageOptions: {
       parserOptions: {
         projectService: {
-          allowDefaultProject: [
-            'esbuild.ts',
-            'test/index.ts',
-            'test/min-reporter.ts',
-          ],
+          allowDefaultProject: ['esbuild.ts'],
         },
       },
     },
@@ -200,5 +197,13 @@ export default defineConfig(
     rules: {
       'spaced-comment': 'off',
     },
+  },
+  {
+    files: ['.github/workflows/*.{yml,yaml}'],
+    extends: [
+      githubActions.configs.recommended,
+      githubActions.configs.security,
+      githubActions.configs.stylistic,
+    ],
   },
 );

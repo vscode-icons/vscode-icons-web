@@ -3,10 +3,9 @@
   // for the documentation about the extensions.json format
   "recommendations": [
     "dbaeumer.vscode-eslint",
-    "editorconfig.editorconfig",
+    "EditorConfig.EditorConfig",
     "esbenp.prettier-vscode",
     "firefox-devtools.vscode-firefox-debug",
-    "nifty.nifty-actions",
     "unifiedjs.vscode-remark"
   ]
 }
