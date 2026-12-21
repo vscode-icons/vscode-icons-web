@@ -16,6 +16,8 @@ jobs:
   sync:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.release.outputs.version }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -38,7 +40,14 @@ jobs:
           fi
 
       - name: Push new release
+        id: release
         run: |
           version=$(npm version minor --ignore-scripts)
           echo "version=$version" >> "$GITHUB_OUTPUT"
           git push --atomic origin "HEAD:$GITHUB_REF" "refs/tags/$version"
+
+  release:
+    needs: sync
+    uses: ./.github/workflows/release.yml
+    with:
+      tag: ${{ needs.sync.outputs.version }}
