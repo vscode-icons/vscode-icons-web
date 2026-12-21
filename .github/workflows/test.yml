@@ -33,6 +33,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+
       - name: Find changed files
         id: changed
         env:
@@ -76,17 +77,23 @@ jobs:
             esac
             printf '%s\0' "$file_path" >> "$RUNNER_TEMP/$task_name-files"
           done < "$RUNNER_TEMP/changed-files"
+
       - name: Prettier
         run: |
           xargs -0 -r npx prettier \
             --log-level=error --ignore-unknown --check -- \
             < "$RUNNER_TEMP/prettier-files"
+
       - name: ESLint
         run: xargs -0 -r npx eslint --quiet -- < "$RUNNER_TEMP/eslint-files"
+
       - name: remark
         run: |
           xargs -0 -r npx remark --quiet --frail -- \
             < "$RUNNER_TEMP/markdown-files"
+
+      - name: actionlint
+        run: npm run lint:workflows
 
   test:
     needs: lint

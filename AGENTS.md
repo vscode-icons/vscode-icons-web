@@ -82,6 +82,9 @@ esbuild.ts                      # Build and packaging entry point
   `createManifest` when browser-specific manifest behavior is needed.
 - Preserve existing browser-specific behavior and manifest differences when
   changing shared extension code.
+- Keep `package.json` scripts alphabetized by their main script name, with each
+  `pre<name>` hook immediately before its script and each `post<name>` hook
+  immediately after it.
 
 ## Code Style
 
