@@ -68,8 +68,9 @@ export async function createManifest(
       (script): ContentScript => ({
         ...script,
         matches,
-        js: script.run_at === 'document_idle' ? scripts : [],
-        css: script.run_at === 'document_start' ? styles : [],
+        ...(script.run_at === 'document_idle'
+          ? { js: scripts }
+          : { css: styles }),
       }),
     ),
     web_accessible_resources:

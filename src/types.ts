@@ -26,8 +26,8 @@ export interface ExtensionGlobals {
 
 export interface ContentScript {
   matches: string[];
-  js: string[];
-  css: string[];
+  js?: string[];
+  css?: string[];
   run_at: string;
 }
 

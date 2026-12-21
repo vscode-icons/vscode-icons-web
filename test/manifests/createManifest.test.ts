@@ -85,11 +85,11 @@ void describe('browser manifests', (): void => {
         getManifestProperty(initialContentScript, 'run_at'),
         'document_start',
       );
-      assert.deepEqual(getManifestProperty(initialContentScript, 'js'), []);
+      assert.equal('js' in initialContentScript, false);
       assert.deepEqual(getManifestProperty(idleContentScript, 'js'), [
         'index.js',
       ]);
-      assert.deepEqual(getManifestProperty(idleContentScript, 'css'), []);
+      assert.equal('css' in idleContentScript, false);
       assert.equal(
         getManifestProperty(idleContentScript, 'run_at'),
         'document_idle',
@@ -164,6 +164,19 @@ void describe('browser manifests', (): void => {
 
       assert.ok(edgeResource);
       assert.equal(getManifestProperty(edgeResource, 'use_dynamic_url'), true);
+
+      for (const manifest of [firefoxManifest, chromeManifest, edgeManifest]) {
+        const scripts = manifest.content_scripts as Array<
+          Record<string, unknown>
+        >;
+        const [initial, idle] = scripts;
+        assert.ok(initial);
+        assert.ok(idle);
+        assert.equal('js' in initial, false);
+        assert.ok(Array.isArray(initial.css) && initial.css.length > 0);
+        assert.equal('css' in idle, false);
+        assert.deepEqual(idle.js, ['index.js']);
+      }
     } finally {
       await rm(outputDirectory, { force: true, recursive: true });
     }

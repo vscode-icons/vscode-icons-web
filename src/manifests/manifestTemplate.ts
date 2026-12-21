@@ -9,14 +9,10 @@ export const manifestTemplate = {
   content_scripts: [
     {
       matches: [],
-      js: [],
-      css: [],
       run_at: 'document_start',
     },
     {
       matches: [],
-      js: [],
-      css: [],
       run_at: 'document_idle',
     },
   ],
