@@ -31,6 +31,7 @@ jobs:
           cache: npm
 
       - name: Update API
+        id: update
         run: |
           npm update --package-lock-only --ignore-scripts @vscode-icons/vscode-icons-api
           if ! git diff --quiet -- package.json package-lock.json; then
@@ -38,10 +39,14 @@ jobs:
             git config user.email "vscode-icons-bot[bot]@users.noreply.github.com"
             git add package.json package-lock.json
             git commit -m "chore(deps): update vscode-icons-api"
+            echo "committed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "committed=false" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Push New Release
         id: release
+        if: steps.update.outputs.committed == 'true'
         run: |
           version=$(npm version minor --ignore-scripts)
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -49,6 +54,7 @@ jobs:
 
   release:
     needs: sync
+    if: needs.sync.outputs.version != ''
     uses: ./.github/workflows/release.yml
     with:
       tag: ${{ needs.sync.outputs.version }}
