@@ -9,12 +9,6 @@ on:
   pull_request:
     branches:
       - 'main'
-  workflow_call:
-    inputs:
-      synced_data_artifact:
-        description: Artifact containing generated API data to test
-        required: false
-        type: string
   workflow_dispatch:
 
 concurrency:
@@ -139,31 +133,12 @@ jobs:
         with:
           fetch-depth: 5
 
-      # - name: Download synced data
-      #   if: inputs.synced_data_artifact != ''
-      #   uses: actions/download-artifact@v8
-      #   with:
-      #     name: ${{ inputs.synced_data_artifact }}
-
       - name: Installing Dependencies
         run: npm ci
 
       - name: Test
         continue-on-error: ${{ matrix.experimental }}
         run: npm test
-
-      # - name: Upload coverage to Codecov
-      #   if: |
-      #     success() &&
-      #     matrix.coverage == true &&
-      #     github.repository_owner == 'vscode-icons' &&
-      #     github.actor != 'dependabot[bot]' &&
-      #     (github.event_name == 'push' || github.event_name == 'pull_request')
-      #   uses: codecov/codecov-action@v7
-      #   with:
-      #     files: coverage/lcov.info
-      #     token: ${{ secrets.CODECOV_TOKEN }}
-      #     fail_ci_if_error: false
 
   e2e:
     needs: lint
@@ -180,12 +155,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-
-      # - name: Download synced data
-      #   if: inputs.synced_data_artifact != ''
-      #   uses: actions/download-artifact@v8
-      #   with:
-      #     name: ${{ inputs.synced_data_artifact }}
 
       - name: Installing Dependencies
         run: npm ci
