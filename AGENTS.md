@@ -85,6 +85,10 @@ esbuild.ts                      # Build and packaging entry point
 - Keep `package.json` scripts alphabetized by their main script name, with each
   `pre<name>` hook immediately before its script and each `post<name>` hook
   immediately after it.
+- In GitHub Actions workflows, keep shell snippets of three lines or fewer
+  inline. Put longer shell logic in `.github/scripts/<workflow-name>.sh` as
+  functions, where the script name matches the workflow file, and source the
+  script before calling its function from the workflow.
 
 ## Code Style
 

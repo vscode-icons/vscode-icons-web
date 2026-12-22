@@ -23,15 +23,7 @@ jobs:
 
       - name: Package Chrome Extension
         id: package
-        run: |
-          BROWSER=CHROME npm run package
-          shopt -s nullglob
-          packages=(dist/*-chrome-*.zip)
-          if [[ ${#packages[@]} -ne 1 ]]; then
-            echo "Expected exactly one Chrome package, found ${#packages[@]}." >&2
-            exit 1
-          fi
-          printf 'target=%s\n' "${packages[0]}" >> "$GITHUB_OUTPUT"
+        run: source .github/scripts/publish.sh && package_chrome_extension
 
       - name: Publish to Chrome Web Store
         uses: wdzeng/chrome-extension@37f4f9cdc664959bafef36b1f4da03dec5141620 # v2.0.0

@@ -23,15 +23,7 @@ jobs:
 
       - name: Package Edge Extension
         id: package
-        run: |
-          BROWSER=EDGE npm run package
-          shopt -s nullglob
-          packages=(dist/*-edge-*.zip)
-          if [[ ${#packages[@]} -ne 1 ]]; then
-            echo "Expected exactly one Edge package, found ${#packages[@]}." >&2
-            exit 1
-          fi
-          printf 'target=%s\n' "${packages[0]}" >> "$GITHUB_OUTPUT"
+        run: source .github/scripts/publish.sh && package_edge_extension
 
       - name: Publish to Microsoft Edge Add-Ons
         uses: wdzeng/edge-addon@9881f57720358040d079eaa06a4596dc9c273eb6 # v2.1.1
