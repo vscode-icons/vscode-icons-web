@@ -118,14 +118,15 @@ jobs:
             coverage: true
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Setting Up Node.js ${{ matrix.node }}
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node }}
       - name: Cloning Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
+      - name: Setting Up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
       - name: Installing Dependencies
         run: npm ci
       - name: Test
