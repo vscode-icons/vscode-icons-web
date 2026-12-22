@@ -39,7 +39,7 @@ prepare_firefox_submission() {
   git archive --format=zip --output="$RUNNER_TEMP/source.zip" HEAD
 
   node_version="$(tr -d '[:space:]' < .nvmrc)"
-  cat > "$RUNNER_TEMP/BUILD-INSTRUCTIONS.txt" <<EOF
+  cat > "$RUNNER_TEMP/BUILD-INSTRUCTIONS.txt" << EOF
 Build on Linux x64 with Node.js $node_version and npm.
 
 npm ci

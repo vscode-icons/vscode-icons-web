@@ -29,11 +29,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-
       - name: Update API
         id: update
         run: source .github/scripts/sync.sh && update_api
-
       - name: Push New Release
         id: release
         if: steps.update.outputs.committed == 'true'

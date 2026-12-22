@@ -20,11 +20,9 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-
       - name: Package Chrome Extension
         id: package
         run: source .github/scripts/publish.sh && package_chrome_extension
-
       - name: Publish to Chrome Web Store
         uses: wdzeng/chrome-extension@37f4f9cdc664959bafef36b1f4da03dec5141620 # v2.0.0
         with:

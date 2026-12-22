@@ -4,14 +4,14 @@ set -euo pipefail
 
 find_changed_files() {
   if [[ -z "$BASE_SHA" ]]; then
-    BASE_SHA=$(git rev-parse "$HEAD_SHA^" 2>/dev/null || echo 0)
+    BASE_SHA=$(git rev-parse "$HEAD_SHA^" 2> /dev/null || echo 0)
   fi
   # A shallow clone may not contain the base commit. Fetch it, or fall
   # back to linting everything.
   if [[ ! "$BASE_SHA" =~ ^0+$ ]]; then
-    git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null ||
-      git fetch -q --no-tags --depth=1 origin "$BASE_SHA" 2>/dev/null ||
-      BASE_SHA=0
+    git cat-file -e "$BASE_SHA^{commit}" 2> /dev/null \
+      || git fetch -q --no-tags --depth=1 origin "$BASE_SHA" 2> /dev/null \
+      || BASE_SHA=0
   fi
   if [[ "$BASE_SHA" =~ ^0+$ ]]; then
     BASE_SHA=$(git hash-object -t tree /dev/null) || return 1
@@ -25,7 +25,7 @@ find_changed_files() {
     [[ -f "$file_path" ]] || continue
     printf '%s\0' "$file_path" >> "$RUNNER_TEMP/prettier-files" || return 1
     case "$file_path" in
-      *.js|*.cjs|*.mjs|*.jsx|*.ts|*.cts|*.mts|*.tsx)
+      *.js | *.cjs | *.mjs | *.jsx | *.ts | *.cts | *.mts | *.tsx)
         task_name=eslint
         ;;
       *.md)
@@ -52,7 +52,7 @@ allow_chrome_sandbox_user_namespaces() {
   # Ubuntu restricts user namespaces for Chrome outside system paths.
   local chrome_path
   chrome_path=$(readlink -f .cache/chrome/browser) || return 1
-  sudo -A tee /etc/apparmor.d/vscode-icons-chrome >/dev/null <<EOF || return 1
+  sudo -A tee /etc/apparmor.d/vscode-icons-chrome > /dev/null << EOF || return 1
 abi <abi/4.0>,
 include <tunables/global>
 profile vscode-icons-chrome "$chrome_path" flags=(unconfined) {

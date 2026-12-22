@@ -20,14 +20,11 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-
       - name: Package Firefox Extension
         id: package
         run: source .github/scripts/publish.sh && package_firefox_extension
-
       - name: Prepare Submission
         run: source .github/scripts/publish.sh && prepare_firefox_submission
-
       - name: Submit to Mozilla Add-Ons
         uses: kewisch/action-web-ext@84a13bb9e1b6108c43788ba091c41ca1dba6ad45 # v2.0
         with:
