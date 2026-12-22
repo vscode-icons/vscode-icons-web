@@ -1,4 +1,4 @@
-name: Release for Chrome
+name: Publish for Chrome
 
 on:
   push:

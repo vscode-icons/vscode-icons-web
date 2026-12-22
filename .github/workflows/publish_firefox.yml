@@ -1,4 +1,4 @@
-name: Release for Firefox
+name: Publish for Firefox
 
 on:
   push:
