@@ -20,8 +20,12 @@ jobs:
     permissions:
       contents: read
     timeout-minutes: 15
+    outputs:
+      node-version: ${{ steps.read-node-version.outputs.version }}
     runs-on: ubuntu-latest
     steps:
+      - id: read-node-version
+        run: echo "version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
@@ -51,7 +55,7 @@ jobs:
     permissions:
       contents: read
     timeout-minutes: 15
-    name: Node.js ${{ matrix.node }} | ${{ matrix.os }} | ${{ matrix.arch }}
+    name: Node.js ${{ matrix.node == '.nvmrc' && needs.lint.outputs.node-version || matrix.node }} | ${{ matrix.os }} | ${{ matrix.arch }}
     strategy:
       max-parallel: 3
       fail-fast: false
@@ -63,7 +67,7 @@ jobs:
         node:
           - 26.x # latest LTS
           - 24.x
-          - &minimum-lts-node 22.18
+          - &minimum-lts-node '.nvmrc'
         arch:
           - x64
         experimental:
@@ -83,10 +87,10 @@ jobs:
             coverage: true
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Setting Up Node.js ${{ matrix.node }}
+      - name: Setting Up Node.js ${{ matrix.node == '.nvmrc' && needs.lint.outputs.node-version || matrix.node }}
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: ${{ matrix.node }}
+          node-version: ${{ matrix.node == '.nvmrc' && needs.lint.outputs.node-version || matrix.node }}
       - name: Cloning Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
