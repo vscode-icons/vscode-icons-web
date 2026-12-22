@@ -205,13 +205,5 @@ export default defineConfig(
       githubActions.configs.security,
       githubActions.configs.stylistic,
     ],
-    rules: {
-      'github-actions/job-id-casing': [
-        'error',
-        {
-          snake_case: true,
-        },
-      ],
-    },
   },
 );
