@@ -118,12 +118,15 @@ jobs:
         include:
           - os: ubuntu-latest
             node: ${{ needs.resolve.outputs.node_latest }}
+            arch: x64
             experimental: true
           - os: macos-latest
             node: ${{ needs.resolve.outputs.node_latest }}
+            arch: x64
             experimental: true
           - os: windows-latest
             node: ${{ needs.resolve.outputs.node_latest }}
+            arch: x64
             experimental: true
           - os: ubuntu-latest
             node: ${{ needs.resolve.outputs.node_minimum }}
@@ -134,7 +137,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
-      - name: Setting Up Node.js ${{ matrix.node }}
+      - name: Set Up Node.js ${{ matrix.node }}
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node }}
@@ -157,12 +160,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
-      - name: Setting Up Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
-      - name: Installing Dependencies
+      - name: Install Dependencies
         run: npm ci
       - name: Install Chrome for Testing
         run: source .github/scripts/test.sh && install_chrome_for_testing

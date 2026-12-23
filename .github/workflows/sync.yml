@@ -1,4 +1,4 @@
-name: Sync Icons from VS Code Icons API
+name: Sync Icons from VS Code Icons API and Publish
 
 on:
   repository_dispatch:
@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   sync:
-    name: Sync Icons
+    name: Sync VS Code Icons API
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
@@ -44,10 +44,50 @@ jobs:
 
   release:
     needs: sync
-    name: Create GitHub Release
+    name: Release
     if: needs.sync.outputs.version != ''
     permissions:
       contents: write
     uses: ./.github/workflows/release.yml
     with:
       tag: ${{ needs.sync.outputs.version }}
+
+  publish-chrome:
+    needs: sync
+    name: Publish
+    if: needs.sync.outputs.version != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish_chrome.yml
+    with:
+      tag: ${{ needs.sync.outputs.version }}
+    secrets:
+      CHROME_WEB_STORE_CLIENT_ID: ${{ secrets.CHROME_WEB_STORE_CLIENT_ID }}
+      CHROME_WEB_STORE_CLIENT_SECRET: ${{ secrets.CHROME_WEB_STORE_CLIENT_SECRET }}
+      CHROME_WEB_STORE_REFRESH_TOKEN: ${{ secrets.CHROME_WEB_STORE_REFRESH_TOKEN }}
+
+  publish-edge:
+    needs: sync
+    name: Publish
+    if: needs.sync.outputs.version != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish_edge.yml
+    with:
+      tag: ${{ needs.sync.outputs.version }}
+    secrets:
+      EDGE_ADDONS_CLIENT_ID: ${{ secrets.EDGE_ADDONS_CLIENT_ID }}
+      EDGE_ADDONS_API_KEY: ${{ secrets.EDGE_ADDONS_API_KEY }}
+
+  publish-firefox:
+    needs: sync
+    name: Publish
+    if: needs.sync.outputs.version != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish_firefox.yml
+    with:
+      tag: ${{ needs.sync.outputs.version }}
+    secrets:
+      AMO_API_KEY: ${{ secrets.AMO_API_KEY }}
+      AMO_API_SECRET: ${{ secrets.AMO_API_SECRET }}
