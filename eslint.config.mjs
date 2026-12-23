@@ -205,5 +205,21 @@ export default defineConfig(
       githubActions.configs.security,
       githubActions.configs.stylistic,
     ],
+    rules: {
+      'github-actions/step-name-casing': [
+        'error',
+        {
+          'Title Case': true,
+          allowPattern: '(?:^|\\s)vscode-icons(?:-[a-z0-9]+)*(?=\\s|$)',
+        },
+      ],
+      'github-actions/job-name-casing': [
+        'error',
+        {
+          'Title Case': true,
+          allowPattern: '(?:^|\\s)vscode-icons(?:-[a-z0-9]+)*(?=\\s|$)',
+        },
+      ],
+    },
   },
 );

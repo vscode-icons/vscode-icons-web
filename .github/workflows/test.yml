@@ -25,16 +25,20 @@ jobs:
       node-version: ${{ steps.read-node-version.outputs.version }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout Repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
-      - id: read-node-version
+      - name: Read Node.js Version from File
+        id: read-node-version
         run: echo "version=$(cat .nvmrc)" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
+      - name: Install Dependencies
+        run: npm ci
       - name: Find Changed Files
         id: changed
         env:
@@ -64,22 +68,26 @@ jobs:
       node_latest: ${{ steps.node_latest.outputs.node-version }}
     runs-on: ubuntu-latest
     steps:
-      - id: node_26
+      - name: Resolve Node.js 26
+        id: node_26
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.x
           check-latest: true
-      - id: node_24
+      - name: Resolve Node.js 24
+        id: node_24
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.x
           check-latest: true
-      - id: node_minimum
+      - name: Resolve Minimum Node.js
+        id: node_minimum
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ needs.lint.outputs.node-version }}
           check-latest: true
-      - id: node_latest
+      - name: Resolve Latest Node.js
+        id: node_latest
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: node
@@ -122,7 +130,7 @@ jobs:
             coverage: true
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Cloning Repository
+      - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5
@@ -131,7 +139,7 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
-      - name: Installing Dependencies
+      - name: Install Dependencies
         run: npm ci
       - name: Test
         continue-on-error: ${{ matrix.experimental }}
@@ -139,13 +147,13 @@ jobs:
 
   e2e:
     needs: [lint, resolve]
+    name: Chrome E2E | Ubuntu-Latest
     permissions:
       contents: read
     timeout-minutes: 15
-    name: Chrome E2E | Ubuntu-Latest
     runs-on: ubuntu-latest
     steps:
-      - name: Cloning Repository
+      - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 5

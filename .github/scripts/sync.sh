@@ -14,9 +14,3 @@ update_api() {
     echo "committed=false" >> "$GITHUB_OUTPUT"
   fi
 }
-
-push_new_release() {
-  version=$(npm version minor --ignore-scripts)
-  echo "version=$version" >> "$GITHUB_OUTPUT"
-  git push --atomic origin "HEAD:$GITHUB_REF" "refs/tags/$version"
-}
