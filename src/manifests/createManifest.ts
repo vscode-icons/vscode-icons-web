@@ -52,6 +52,7 @@ export async function createManifest(
         id: '{b377c508-b2a8-87ce-a3e3-8653501c67be}',
         data_collection_permissions: { required: ['none'] },
       },
+      gecko_android: {},
     },
   };
   const manifest = {
